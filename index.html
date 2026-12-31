@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Countdown</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    body {
+      display: flex;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+    }
+
+    h1 {
+      font-size: 10vmax;
+      font-weight: 850;
+      margin-top: 10vh;
+      text-align: center;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    #datetime {
+      width: calc(100% - 20px);
+      max-width: 500px;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      color: gold;
+      background-color: rgba(0, 0, 0, 0.85);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 10px 0 10px;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEidot6Hk39Wb7HAfiIgWQbDmmtWOe9aK08FN_-gp3DNTev_N7CO743JBk&s=10
+" alt="Background">
+  
+  <h1 id="time">00:00:00</h1>
+  
+  <div id="datetime">Loading...</div>
+
+  <script>
+    const timeEl = document.getElementById("time");
+    const datetimeEl = document.getElementById("datetime");
+
+    function updateCountdown() {
+      const now = new Date();
+      
+      // Target midnight (00:00:00) of the upcoming day
+      const midnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate() + 1,
+        0, 0, 0, 0
+      );
+
+      const distance = midnight.getTime() - now.getTime();
+
+      // Format bottom bar: "11:59:59 PM - 31 Dec"
+      const currentTimeStr = now.toLocaleTimeString('en-US', { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit', 
+        hour12: true 
+      });
+      const currentDateStr = now.toLocaleDateString('en-GB', { 
+        day: 'numeric', 
+        month: 'short' 
+      });
+      datetimeEl.textContent = `${currentTimeStr} - ${currentDateStr}`;
+
+      // Calculate remaining hours, minutes, and seconds
+      const hours = Math.floor(distance / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      // Pad with leading zeros
+      const h = String(hours).padStart(2, '0');
+      const m = String(minutes).padStart(2, '0');
+      const s = String(seconds).padStart(2, '0');
+
+      // Show MM:SS if under 1 hour, otherwise HH:MM:SS
+      if (hours === 0) {
+        timeEl.textContent = `${m}:${s}`;
+      } else {
+        timeEl.textContent = `${h}:${m}:${s}`;
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 100);
+  </script>
+
+</body>
+</html>
