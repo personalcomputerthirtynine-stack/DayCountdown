@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Day Countdown</title>
   <style>
-    @import url('https://googleapis.com');
+    
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: "Inter", sans-serif;
+      font-family: "Arial", sans-serif;
     }
 
     img {
@@ -41,6 +41,7 @@
       margin-top: 10vh;
       text-align: center;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+      font-variant-numeric: tabular-nums;
     }
 
     #datetime {
@@ -61,12 +62,8 @@
   </style>
 </head>
 <body>
-
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEidot6Hk39Wb7HAfiIgWQbDmmtWOe9aK08FN_-gp3DNTev_N7CO743JBk&s=10
-" alt="Background">
-  
+  <img src="https://gstatic.com" alt="Background">
   <h1 id="time">00:00:00</h1>
-  
   <div id="datetime">Loading...</div>
 
   <script>
@@ -87,16 +84,17 @@
       const distance = midnight.getTime() - now.getTime();
 
       // Format bottom bar: "11:59:59 PM - 31 Dec"
-      const currentTimeStr = now.toLocaleTimeString('en-US', { 
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit', 
-        hour12: true 
+      const currentTimeStr = now.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
       });
-      const currentDateStr = now.toLocaleDateString('en-GB', { 
-        day: 'numeric', 
-        month: 'short' 
+      const currentDateStr = now.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short'
       });
+
       datetimeEl.textContent = `${currentTimeStr} - ${currentDateStr}`;
 
       // Calculate remaining hours, minutes, and seconds
@@ -109,17 +107,12 @@
       const m = String(minutes).padStart(2, '0');
       const s = String(seconds).padStart(2, '0');
 
-      // Show MM:SS if under 1 hour, otherwise HH:MM:SS
-      if (hours === 0) {
-        timeEl.textContent = `${m}:${s}`;
-      } else {
-        timeEl.textContent = `${h}:${m}:${s}`;
-      }
+      // Always display HH:MM:SS (e.g., 00:05:30)
+      timeEl.textContent = `${h}:${m}:${s}`;
     }
 
     updateCountdown();
     setInterval(updateCountdown, 100);
   </script>
-
 </body>
 </html>
